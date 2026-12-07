@@ -1,7 +1,6 @@
 "use strict";
 //script.ts created on 12.06.2026
 // Lucas Callahan - Lab 11
-Object.defineProperty(exports, "__esModule", { value: true });
 //Load saved theme preference
 if (localStorage.getItem("theme") === "dark") {
     document.body.classList.add("dark");
@@ -96,4 +95,3 @@ locationBtn.addEventListener("click", function () {
         console.warn(error);
     });
 });
-//# sourceMappingURL=script.js.map
