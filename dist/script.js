@@ -67,7 +67,7 @@ async function loadFact() {
         if (!response.ok) {
             throw new Error("Server responded with an error");
         }
-        const data = await response.json();
+        const data = (await response.json());
         factDisplay.textContent = data.fact;
     }
     catch (error) {
