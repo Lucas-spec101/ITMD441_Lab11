@@ -1,27 +1,5 @@
-//script.js created on 10.11.2026
+//script.ts created on 12.06.2026
 // Lucas Callahan - Lab 11
-
-//Console Test
-/*
-const name = "Ada";
-let labsCompleted = 6;
-let isEnrolled = true;
-
-let items = 5;
-
-labsCompleted = labsCompleted + 1;
-console.log(`${name} has completed ${labsCompleted} labs.`);
-console.log(`You have ${items} items.`);
-
-//Test 2
-console.log("1. Starting");
-
-setTimeout(function() {
-  console.log("2. This runs later");
-}, 1000);
-
-console.log("3. This runs immediatly");
-*/
 
 //Load saved theme preference
 if (localStorage.getItem("theme") === "dark") {
@@ -36,9 +14,6 @@ function getGreetingAfterDelay() {
   });
 }
 
-//getGreetingAfterDelay().then(function(message) {
-//  console.log(message);
-//});
 async function showGreeting() {
   const message = await getGreetingAfterDelay();
   console.log(message);
@@ -50,38 +25,17 @@ showGreeting();
 
 //Like Button
 const likeBtn = document.querySelector("#like-btn");
-const likeCount = document.querySelector("#like-count");
+const likeCount = document.querySelector("#like-count")!;
 const likeMessage = document.querySelector("#like-message");
-
-/* Old Like counter code
-const LikeCounter = {
-  likes: 0,
-  increment() {
-    this.likes = this.likes + 1;
-    this.render();
-  },
-  render() {
-    likeCount.textContent = `${this.likes} likes`;
-
-    if (this.likes >= 10) {
-      likeMessage.textContent = "Wow, thanks for all the likes!";
-    } else if (this.likes >= 5) {
-      likeMessage.textContent = "Glad you like it!";
-    }   else {
-      likeMessage.textContent = "";
-    }
-  }
-};
-*/
 
 const LikeCounter = {
   likes: Number(localStorage.getItem("likes")) || 0,
-  increment() {
+  increment(): void {
     this.likes = this.likes + 1;
-    localStorage.setItem("likes", this.likes);
+    localStorage.setItem("likes", this.likes.toString());
     this.render();
   },
-  render() {
+  render(): void {
     likeCount.textContent = `${this.likes} likes`;
   }
 };
@@ -97,13 +51,7 @@ if(likeBtn) {
 }
 
 // Theme toggle
-const themeBtn = document.querySelector("#theme-btn");
-
-/*
-themeBtn.addEventListener("click", function() {
-  document.body.classList.toggle("dark");
-});
-*/
+const themeBtn = document.querySelector("#theme-btn")!;
 
 themeBtn.addEventListener("click", function() {
   document.body.classList.toggle("dark");
@@ -112,18 +60,18 @@ themeBtn.addEventListener("click", function() {
 });
 
 //Goals list
-const goals = ["HTML", "CSS", "JavaScript", "Git"];
-const goalsList = document.querySelector("#goals-list");
+const goals: string[] = ["HTML", "CSS", "JavaScript", "Git"];
+const goalsList = document.querySelector("#goals-list")!;
 
-goals.forEach(function(goal) {
+goals.forEach(function(goal: string) {
   const item = document.createElement("li");
   item.textContent = goal;
   goalsList.appendChild(item);
 });
 
 //Cat fact button
-const factBtn = document.querySelector("#fact-btn");
-const factDisplay = document.querySelector("#fact-display");
+const factBtn = document.querySelector("#fact-btn")!;
+const factDisplay = document.querySelector("#fact-display")!;
 
 async function loadFact() {
   factDisplay.textContent = "Loading...";
@@ -143,8 +91,8 @@ async function loadFact() {
 factBtn.addEventListener("click", loadFact);
 
 //Location button
-const locationBtn = document.querySelector("#location-btn");
-const locationDisplay = document.querySelector("#location-display");
+const locationBtn = document.querySelector("#location-btn")!;
+const locationDisplay = document.querySelector("#location-display")!;
 
 locationBtn.addEventListener("click", function() {
   if (!("geolocation" in navigator)) {
